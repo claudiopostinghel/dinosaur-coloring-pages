@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Dinosaur Coloring Pages</title>
-<meta name="description" content="Friendly dinosaurs to print and color in: one, two or four per sheet, or download them as SVG or JPEG.">
+<meta name="description" content="Friendly dinosaurs to print and color in: one, two, four or six per sheet, or download them as SVG or JPEG.">
 <meta property="og:title" content="Free Dinosaur Coloring Pages">
-<meta property="og:description" content="Friendly dinosaurs to print and color in: one, two or four per sheet, or download them as SVG or JPEG.">
+<meta property="og:description" content="Friendly dinosaurs to print and color in: one, two, four or six per sheet, or download them as SVG or JPEG.">
 <meta property="og:image" content="https://dinosaurs.claudiopostinghel.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://dinosaurs.claudiopostinghel.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free Dinosaur Coloring Pages">
-<meta name="twitter:description" content="Friendly dinosaurs to print and color in: one, two or four per sheet, or download them as SVG or JPEG.">
+<meta name="twitter:description" content="Friendly dinosaurs to print and color in: one, two, four or six per sheet, or download them as SVG or JPEG.">
 <meta name="twitter:image" content="https://dinosaurs.claudiopostinghel.com/og-image.png">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -62,8 +62,9 @@
   .link-btn.confirm:hover { background: rgba(217,83,43,.12); }
 
   /* the preview: the real sheets for the chosen layout and paper, every dinosaur in its place;
-     --sw (sheet width in px) is set from script so a dinosaur keeps about the same size in every layout */
-  #cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--sw, 180px), 1fr)); gap: 16px; }
+     --sw (sheet width in px) is set from script so a dinosaur keeps about the same size in every layout
+     (never wider than the column, which six to a sheet would be on a phone) */
+  #cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--sw, 180px), 100%), 1fr)); gap: 16px; }
   .psheet { display: grid; background: var(--paper); border-radius: 3px;
     box-shadow: 0 1px 0 rgba(34,70,40,.14), 0 3px 10px rgba(34,70,40,.12); }
   .card { position: relative; min-width: 0; min-height: 0; overflow: hidden; transition: opacity .2s, background-color .15s; }
@@ -76,8 +77,9 @@
   /* the whole page is the pick/unpick toggle; drawing and name sit in it like on the printed sheet */
   .pick { position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; padding: 10% 8% 7%;
     border: 0; background: none; cursor: pointer; color: inherit; }
-  .pick img { flex: 1; min-height: 0; width: 100%; object-fit: contain; display: block; transition: opacity .15s, transform .2s ease-out; }
-  .pick:active img { transform: scale(.97); transition-duration: .08s; }
+  .pick img { display: block; transition: opacity .15s; }
+  .pick .crop { transition: transform .2s ease-out; }
+  .pick:active .crop { transform: scale(.97); transition-duration: .08s; }
   .pick .name { margin-top: 6px; text-align: center; font-size: 12px; letter-spacing: .03em; color: #222; overflow-wrap: anywhere; }
   .pick .name b { font-weight: 500; }
   .pick .name[hidden] { display: none; }
@@ -104,6 +106,17 @@
   .tools a:hover, .tools button:hover { background: #fff; color: var(--leaf-dark); transform: translateY(-1px); }
   .tools a:active, .tools button:active { transform: scale(.94); }
   .empty { grid-column: 1 / -1; color: var(--muted); padding: 40px 0; }
+
+  /* a drawing in the space left to it, in the preview and on the printed sheets: the crop is fitted like
+     object-fit: contain. Every drawing is a 3:4 page; six to a sheet the script cuts it to the dinosaur with
+     --x --y --w --h (the box as fractions of the page) and --a (its width over its height) */
+  .drawing { flex: 1; min-height: 0; position: relative; container-type: size;
+    display: flex; align-items: center; justify-content: center; }
+  .crop { position: relative; flex: none; overflow: hidden;
+    width: min(100cqw, 100cqh * var(--a, .746667)); height: min(100cqh, 100cqw / var(--a, .746667)); }
+  .crop img { position: absolute; max-width: none;
+    left: calc(var(--x, 0) / var(--w, 1) * -100%); top: calc(var(--y, 0) / var(--h, 1) * -100%);
+    width: calc(100% / var(--w, 1)); height: calc(100% / var(--h, 1)); }
 
   /* a dinosaur of the list still without a drawing: same page, a question mark in its place */
   .card.soon { container-type: inline-size; }
@@ -143,8 +156,9 @@
   .glyph.one i::after { display: none; }
   .glyph.two i { grid-template-columns: 1fr 1fr; }
   .glyph.four i { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .glyph.six i { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
   .glyph em { display: none; }
-  .glyph.four em { display: block; }
+  .glyph.four em, .glyph.six em { display: block; }
 
   /* paper: one white block split in two, like the layout cards */
   .pills { flex: none; display: grid; grid-template-columns: auto auto; gap: 2px; padding: 2px; background: var(--paper); border-radius: 7px; }
@@ -204,8 +218,6 @@
   .cell { container-type: inline-size; display: flex; flex-direction: column; min-height: 0; padding: 7%; }
   .cuts .cell.r { border-right: 1px dashed #bbb; }
   .cuts .cell.b { border-bottom: 1px dashed #bbb; }
-  .cell .drawing { flex: 1; position: relative; min-height: 0; }
-  .cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   .cell .label { margin-top: 3cqw; text-align: center; font-size: 4cqw; letter-spacing: .04em; color: #222; }
   .cell .label b { font-weight: 500; }
   /* easy-to-read names: what helps young readers with dyslexia is mostly the extra spacing, Lexend adds distinct letter shapes */
@@ -275,6 +287,9 @@
         <label class="mode"><input class="sr" type="radio" name="mode" value="4"><span>
           <span class="glyph portrait four"><i><em></em><em></em></i></span>
           <span><b>Four little ones</b><small>Portrait · 4 per sheet, for on the go</small></span></span></label>
+        <label class="mode"><input class="sr" type="radio" name="mode" value="6"><span>
+          <span class="glyph landscape six"><i><em></em><em></em><em></em><em></em></i></span>
+          <span><b>A herd of six</b><small>Landscape · 6 per sheet, less paper</small></span></span></label>
       </div>
     </fieldset>
 
@@ -306,11 +321,14 @@
 </div>
 <script src="dinos.js"></script>
 <script>
-// per layout: orientation and grid; the paper sets the size in mm
+// per layout: orientation and grid; the paper sets the size in mm.
+// Six to a sheet (3 x 2 on a landscape sheet, the same as 2 x 3 on a portrait one with the drawings turned)
+// the cells are almost square, so there each drawing is cut to its dinosaur (crop, see measure below).
 const MODES = {
   1: { orient: "portrait", cols: 1, rows: 1 },
   2: { orient: "landscape", cols: 2, rows: 1 },
   4: { orient: "portrait", cols: 2, rows: 2 },
+  6: { orient: "landscape", cols: 3, rows: 2, crop: true },
 };
 const PAPERS = { a4: { w: 210, h: 297, css: "A4" }, letter: { w: 215.9, h: 279.4, css: "letter" } };
 
@@ -338,7 +356,57 @@ function savePrinted(slugs) {
 
 // the font is only used on the printed sheets, so the browser fetches it on demand: wait for it before printing
 const fontReady = () => document.fonts.load('500 16px "Lexend"').catch(() => {});
-const printWhenReady = () => ($("easy").checked ? fontReady() : Promise.resolve()).then(() => window.print());
+// with a list, the sheets are built for it just before printing (the Print of a single dinosaur);
+// waiting for the crops may redraw them all in the meantime
+const printWhenReady = list => Promise.all([$("easy").checked && fontReady(), MODES[value("mode")].crop && measureAll()])
+  .then(() => { if (list) buildSheets(list); window.print(); });
+
+// where the dinosaur sits on its page. Every drawing is a 3:4 page with white space around the animal, which is
+// almost square; six to a sheet the cells are almost square too, and cutting the page to the dinosaur makes it
+// about as big as four to a sheet. The box is measured here from the SVG itself, so a new drawing needs nothing:
+// drawn small on a canvas, the box of the inked pixels plus a little air, as fractions of the page.
+// Until it is known, or where the pixels can't be read back, the whole page is used.
+const PAGE = 1792 / 2400;      // width over height of every drawing's page
+const cropOf = {};             // slug -> { x, y, w, h, a }
+function measure(slug) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const W = 240, H = 320, air = 3, c = document.createElement("canvas");
+        c.width = W; c.height = H;
+        const g = c.getContext("2d", { willReadFrequently: true });
+        g.drawImage(img, 0, 0, W, H);
+        const px = g.getImageData(0, 0, W, H).data;
+        let x0 = W, y0 = H, x1 = 0, y1 = 0;
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+          if (px[(y * W + x) * 4 + 3] < 32) continue;
+          if (x < x0) x0 = x;
+          if (x >= x1) x1 = x + 1;
+          if (y < y0) y0 = y;
+          y1 = y + 1;
+        }
+        if (x1 > x0) {
+          x0 = Math.max(0, x0 - air); x1 = Math.min(W, x1 + air);
+          y0 = Math.max(0, y0 - air); y1 = Math.min(H, y1 + air);
+          const w = (x1 - x0) / W, h = (y1 - y0) / H, f = n => +n.toFixed(4);
+          cropOf[slug] = { x: f(x0 / W), y: f(y0 / H), w: f(w), h: f(h), a: f(w / h * PAGE) };
+        }
+      } catch {}
+      resolve();
+    };
+    img.onerror = () => resolve();
+    img.src = `drawings/${slug}.svg`;
+  });
+}
+// all of them, once: started when the page is idle; six to a sheet the sheets are redrawn when they are known
+let measured;
+const measureAll = () => measured ||= Promise.all(herd.map(d => measure(d.slug)))
+  .then(() => { if (MODES[value("mode")].crop) render(); });
+const cropStyle = (slug, mode) => {
+  const c = mode.crop && cropOf[slug];
+  return c ? `--x:${c.x};--y:${c.y};--w:${c.w};--h:${c.h};--a:${c.a}` : "";
+};
 
 function buildSheets(list) {
   const mode = MODES[value("mode")];
@@ -364,7 +432,8 @@ function buildSheets(list) {
       if (Math.floor(k / mode.cols) < mode.rows - 1) cell.classList.add("b");
       if (d) {
         const label = [numbers ? `${d.num}.` : "", names ? `<b>${d.name}</b>` : ""].filter(Boolean).join(" ");
-        cell.innerHTML = `<div class="drawing"><img src="drawings/${d.slug}.svg" alt="${d.name}"></div>` +
+        cell.style.cssText = cropStyle(d.slug, mode);
+        cell.innerHTML = `<div class="drawing"><div class="crop"><img src="drawings/${d.slug}.svg" alt="${d.name}"></div></div>` +
           (label ? `<div class="label">${label}</div>` : "");
       }
       sheet.appendChild(cell);
@@ -429,6 +498,7 @@ function renderPreview() {
     sheet.style.cssText = `aspect-ratio:${pw}/${ph};grid-template-columns:repeat(${mode.cols},1fr);grid-template-rows:repeat(${mode.rows},1fr)`;
     shown.slice(i, i + perSheet).forEach((d, k) => {
       const card = cardEls[d.slug];
+      card.style.cssText = cropStyle(d.slug, mode);
       card.classList.toggle("r", k % mode.cols < mode.cols - 1);
       card.classList.toggle("b", Math.floor(k / mode.cols) < mode.rows - 1);
       const label = [numbers ? `${d.num}.` : "", names ? `<b>${d.name}</b>` : ""].filter(Boolean).join(" ");
@@ -536,7 +606,7 @@ loadDinos().then(({ ready: dinos, soon }) => {
     card.className = "card";
     card.id = `card-${d.slug}`;
     card.innerHTML = `<button type="button" class="pick" aria-pressed="true">
-        <img src="drawings/${d.slug}.svg" alt="${d.name}" loading="lazy">
+        <span class="drawing"><span class="crop"><img src="drawings/${d.slug}.svg" alt="${d.name}" loading="lazy"></span></span>
         <span class="name">${d.num}. <b>${d.name}</b></span>
         <span class="printed" hidden>printed</span><span class="hint"></span></button>
       <div class="tools">
@@ -549,20 +619,18 @@ loadDinos().then(({ ready: dinos, soon }) => {
       preset = { kind: "hand" };
       render();
     };
-    card.querySelector("[data-print]").onclick = () => {
-      buildSheets([d]);
-      printWhenReady();
-    };
+    card.querySelector("[data-print]").onclick = () => printWhenReady([d]);
     cardEls[d.slug] = card;
   });
   if (dinos.some(d => d.slug === only)) { preset = { kind: "hand" }; picked.add(only); render(); }
   else applyPreset({ kind: "all" });
+  (window.requestIdleCallback || setTimeout)(measureAll);
 });
 
 
 
 document.querySelector("aside").addEventListener("change", render);
-$("print").onclick = printWhenReady;
+$("print").onclick = () => printWhenReady();
 // turning Skip on or off re-runs the chosen preset; a hand-made pick only loses the printed ones
 $("skip").onchange = e => {
   e.stopPropagation();

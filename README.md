@@ -5,7 +5,7 @@
 Free printable dinosaur coloring pages for kids: the 100 most famous dinosaurs, from
 Tyrannosaurus rex and Triceratops to Velociraptor and Stegosaurus, drawn with clean black
 outlines, round friendly shapes and big closed areas that are easy to fill with crayons or
-markers. Pick the ones you want, choose one, two or four per sheet, and print them on
+markers. Pick the ones you want, choose one, two, four or six per sheet, and print them on
 A4 or US Letter paper straight from the browser. No sign-up, no ads, nothing to install.
 
 Do whatever you like with them. Just don't sell them, or my lawyer, Attorneysaurus Rex,
@@ -18,6 +18,8 @@ will be on your tracks. 🦖
 - **One big dinosaur**: portrait, one drawing per sheet, the biggest size for little hands.
 - **Two side by side**: landscape, two per sheet, to cut in half.
 - **Four little ones**: portrait, four per sheet, handy for travel, restaurants and goody bags.
+- **A herd of six**: landscape, six per sheet, the thriftiest. Each drawing is cut close to its
+  dinosaur, so it still comes out almost as big as four per sheet.
 
 ### Print options
 
