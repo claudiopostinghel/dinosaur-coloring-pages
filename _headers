@@ -1,3 +1,15 @@
+# Security headers for every page and file.
+# CSP: inline <script> and <style> in index.html need 'unsafe-inline' (to remove later with hashes or external files).
+# Google Fonts: CSS from fonts.googleapis.com, files from fonts.gstatic.com.
+# cloudflareinsights: only in case Cloudflare Web Analytics gets turned on for the zone.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
 # a drawing that does not exist yet falls back to index.html (200, text/html): browsers must not keep that.
 # On dinosaurs.claudiopostinghel.com the zone rewrites this to a 4-hour browser cache, so dinos.js also asks with cache "no-cache".
 /drawings/*
